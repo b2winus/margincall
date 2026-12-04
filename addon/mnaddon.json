@@ -1,0 +1,8 @@
+{
+  "addonid": "com.paulhong.margincall",
+  "author": "Paul Hong",
+  "title": "MarginCall",
+  "version": "0.0.1",
+  "marginnote_version_min": "3.7.11",
+  "cert_key": ""
+}

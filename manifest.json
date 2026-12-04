@@ -1,0 +1,10 @@
+{
+  "id": "margincall",
+  "name": "MarginCall",
+  "version": "0.0.1",
+  "minAppVersion": "1.5.0",
+  "description": "Import highlights, notes and study sets from MarginNote into your vault. Works on desktop and iPad.",
+  "author": "Paul Hong",
+  "isDesktopOnly": false,
+  "authorUrl": "https://github.com/b2winus"
+}

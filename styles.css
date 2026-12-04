@@ -1,0 +1,18 @@
+/* MarginCall: MarginNote highlight colors as callouts */
+.callout[data-callout^="mn-"] { --callout-icon: lucide-highlighter; }
+.callout[data-callout="mn-light-yellow"] { --callout-color: 240, 220, 120; }
+.callout[data-callout="mn-light-green"]  { --callout-color: 150, 210, 140; }
+.callout[data-callout="mn-light-blue"]   { --callout-color: 140, 190, 235; }
+.callout[data-callout="mn-light-red"]    { --callout-color: 240, 150, 150; }
+.callout[data-callout="mn-yellow"]       { --callout-color: 230, 190, 30; }
+.callout[data-callout="mn-green"]        { --callout-color: 80, 170, 80; }
+.callout[data-callout="mn-blue"]         { --callout-color: 60, 130, 220; }
+.callout[data-callout="mn-red"]          { --callout-color: 220, 70, 70; }
+.callout[data-callout="mn-orange"]       { --callout-color: 240, 140, 40; }
+.callout[data-callout="mn-dark-green"]   { --callout-color: 40, 120, 60; }
+.callout[data-callout="mn-dark-blue"]    { --callout-color: 40, 70, 160; }
+.callout[data-callout="mn-dark-red"]     { --callout-color: 150, 40, 40; }
+.callout[data-callout="mn-white"]        { --callout-color: 180, 180, 180; }
+.callout[data-callout="mn-light-gray"]   { --callout-color: 160, 160, 160; }
+.callout[data-callout="mn-dark-gray"]    { --callout-color: 100, 100, 100; }
+.callout[data-callout="mn-purple"]       { --callout-color: 150, 90, 200; }

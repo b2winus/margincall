@@ -1,0 +1,23 @@
+{
+  "name": "margincall",
+  "version": "0.0.1",
+  "description": "Import highlights, notes and study sets from MarginNote into Obsidian (desktop & iPad).",
+  "main": "main.js",
+  "scripts": {
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "build:addon": "node scripts/build-addon.mjs"
+  },
+  "author": "Paul Hong",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "builtin-modules": "^3.3.0",
+    "esbuild": "^0.21.0",
+    "obsidian": "latest",
+    "tslib": "^2.6.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "lz-string": "^1.5.0"
+  }
+}
