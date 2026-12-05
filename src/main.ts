@@ -1,5 +1,5 @@
 import {
-	App, Notice, Plugin, PluginSettingTab, Setting, TFile, TFolder, normalizePath,
+	AbstractInputSuggest, App, Notice, Plugin, PluginSettingTab, Setting, TFile, TFolder, normalizePath,
 } from "obsidian";
 import LZString from "lz-string";
 
@@ -197,6 +197,29 @@ function sanitize(name: string): string {
 	return name.replace(/[\\/:*?"<>|#^[\]]/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
 }
 
+// Lists existing vault folders while typing the save folder.
+class FolderSuggest extends AbstractInputSuggest<TFolder> {
+	constructor(app: App, private inputEl: HTMLInputElement, private onPick: (path: string) => void) {
+		super(app, inputEl);
+	}
+	getSuggestions(query: string): TFolder[] {
+		const q = query.toLowerCase().trim();
+		return this.app.vault.getAllLoadedFiles()
+			.filter((f): f is TFolder => f instanceof TFolder && !f.isRoot())
+			.filter(f => f.path.toLowerCase().includes(q))
+			.sort((a, b) => a.path.localeCompare(b.path))
+			.slice(0, 100);
+	}
+	renderSuggestion(folder: TFolder, el: HTMLElement): void {
+		el.setText(folder.path);
+	}
+	selectSuggestion(folder: TFolder): void {
+		this.setValue(folder.path);
+		this.onPick(folder.path);
+		this.close();
+	}
+}
+
 class MarginCallSettingTab extends PluginSettingTab {
 	constructor(app: App, private plugin: MarginCallPlugin) { super(app, plugin); }
 	display(): void {
@@ -204,9 +227,15 @@ class MarginCallSettingTab extends PluginSettingTab {
 		containerEl.empty();
 		new Setting(containerEl)
 			.setName("저장 폴더")
-			.setDesc("가져온 학습집 노트를 저장할 폴더")
-			.addText(t => t.setPlaceholder("MarginNote").setValue(this.plugin.settings.folder)
-				.onChange(async v => { this.plugin.settings.folder = v.trim(); await this.plugin.saveSettings(); }));
+			.setDesc("가져온 학습집 노트를 저장할 폴더. 입력하면 기존 폴더 목록이 나타나고, 없는 폴더를 적으면 새로 만듭니다.")
+			.addSearch(t => {
+				t.setPlaceholder("MarginNote").setValue(this.plugin.settings.folder)
+					.onChange(async v => { this.plugin.settings.folder = v.trim(); await this.plugin.saveSettings(); });
+				new FolderSuggest(this.app, t.inputEl, async (path) => {
+					this.plugin.settings.folder = path;
+					await this.plugin.saveSettings();
+				});
+			});
 		new Setting(containerEl)
 			.setName("MarginNote 링크 스킴")
 			.setDesc("카드로 돌아가는 링크의 앞부분 (MN4·MN5: marginnote4app, MN3: marginnote3app)")
