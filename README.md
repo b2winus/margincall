@@ -2,7 +2,7 @@
 
 MarginNote 학습집의 하이라이트·메모를 Obsidian 노트로 가져옵니다. **Mac과 iPad 모두 지원**합니다.
 
-Import highlights, notes and study sets from MarginNote 4/5 into Obsidian — on desktop and iPad.
+Import MarginNote highlights and notes into Obsidian (Mac & iPad).
 
 > ⚠️ v0.0.x는 시제품입니다. 동작 확인 중이에요.
 

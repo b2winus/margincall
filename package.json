@@ -1,7 +1,7 @@
 {
   "name": "margincall",
   "version": "0.0.1",
-  "description": "Import highlights, notes and study sets from MarginNote into Obsidian (desktop & iPad).",
+  "description": "Import MarginNote highlights and notes into your vault.",
   "main": "main.js",
   "scripts": {
     "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
