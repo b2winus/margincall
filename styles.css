@@ -16,3 +16,14 @@
 .callout[data-callout="mn-light-gray"]   { --callout-color: 160, 160, 160; }
 .callout[data-callout="mn-dark-gray"]    { --callout-color: 100, 100, 100; }
 .callout[data-callout="mn-purple"]       { --callout-color: 150, 90, 200; }
+
+/* MarginCall panel */
+.margincall-modal .margincall-lead { color: var(--text-muted); margin-top: 0; }
+.margincall-modal .margincall-steps { padding-left: 1.4em; line-height: 1.7; }
+.margincall-modal .margincall-list { display: flex; flex-direction: column; gap: 6px; max-height: 40vh; overflow-y: auto; }
+.margincall-modal .margincall-row { padding: 8px 10px; border-radius: var(--radius-s); background: var(--background-secondary); cursor: pointer; }
+.margincall-modal .margincall-row:hover { background: var(--background-modifier-hover); }
+.margincall-modal .margincall-row-title { font-weight: 600; }
+.margincall-modal .margincall-row-meta { font-size: var(--font-ui-smaller); color: var(--text-muted); }
+.margincall-modal .margincall-empty,
+.margincall-modal .margincall-hint { font-size: var(--font-ui-smaller); color: var(--text-muted); }

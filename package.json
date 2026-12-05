@@ -1,6 +1,6 @@
 {
   "name": "margincall",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Import MarginNote highlights and notes into your vault.",
   "main": "main.js",
   "scripts": {
